@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Marcellus, Montserrat } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import CursorProvider from "@/components/CursorContext";
+import Transition from "@/components/Transition";
+import PageTransition from "@/components/PageTransition";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const marcellus = Marcellus({
   subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-marcellus",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const montserrat = Montserrat({
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
@@ -19,11 +25,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-screen">
+      <body
+        className={`${marcellus.variable} ${montserrat.variable} overflow-x-hidden antialiased`}
+      >
+       <CursorProvider>
+        <Transition/>
+        <Header />
+        <PageTransition>
+        {children}
+        </PageTransition>
+        </CursorProvider>
+      </body>
     </html>
   );
 }
